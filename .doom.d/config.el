@@ -85,5 +85,3 @@ buffer."
 (setq-default shr-use-fonts nil)      ; toggle with `F`
 
 );end with eveal after load eww
-
-(provide 'config)
