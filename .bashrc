@@ -10,7 +10,7 @@ shopt -s histappend
 shopt -s histverify
 export HISTCONTROL=ignoreboth
 
-alias fd="fd --hidden -i --base-directory ../"
+alias fd="fd --hidden --glob"
 alias ls="ls -a"
 
 # Default command line prompt.
