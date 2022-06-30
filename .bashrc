@@ -6,6 +6,8 @@
 # - Do not save to history commands starting
 #   with space.
 # - Do not save duplicated commands.
+clear
+
 shopt -s histappend
 shopt -s histverify
 export HISTCONTROL=ignoreboth
