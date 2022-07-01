@@ -14,6 +14,7 @@ export HISTCONTROL=ignoreboth
 
 alias fd="fd --hidden --glob"
 alias ls="ls -a"
+alias clear="clear && neofetch"
 
 # Default command line prompt.
 PROMPT_DIRTRIM=2

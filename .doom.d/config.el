@@ -24,13 +24,13 @@
 (setq org-directory "~/org/")
 
 ;; term with powershell (accesible via M-x powershell)
-(defun powershell (&optional buffer)
-  "Launches a powershell in buffer *powershell* and switches to it."
-  (interactive)
-  (let ((buffer (or buffer "*powershell*"))
-    (powershell-prog "c:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe"))
-    (make-comint-in-buffer "shell" "*powershell*" powershell-prog)
-    (switch-to-buffer buffer)))
+;;(defun powershell (&optional buffer)
+;;"Launches a powershell in buffer *powershell* and switches to it."
+;;  (interactive)
+;;  (let ((buffer (or buffer "*powershell*"))
+;;    (powershell-prog "c:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe"))
+;;    (make-comint-in-buffer "shell" "*powershell*" powershell-prog)
+;;    (switch-to-buffer buffer)))
 
 ;; eww configuration
 (with-eval-after-load 'eww
