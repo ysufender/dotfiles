@@ -110,6 +110,11 @@
 	# Include summaries of merged commits in newly created merge commit messages
 	log = true
 
+[pager]
+	branch=false
+	status=false
+	log=false
+
 [push]
 
 	# Use the Git 1.x.x default to avoid errors on machines with old Git
@@ -148,3 +153,6 @@
 	username = The2ndSlimShady
 	name = The2ndSlimShady
 	email = yusufenderosmanoglu@gmail.com
+
+[credential]
+	helper=store
