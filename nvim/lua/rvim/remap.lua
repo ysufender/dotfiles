@@ -10,20 +10,18 @@ vim.keymap.set("n", "<leader>rst", "<cmd>LspRestart<cr>")
 -- greatest remap ever
 vim.keymap.set("x", "<leader>p", [["_dP]])
 vim.keymap.set({ "n", "v" }, "<leader>d", [["_d]])
+--vim.keymap.set({ "n", "v" }, "<leader>y", [["_y]])
 
 vim.keymap.set("n", "Q", "<nop>")
 
 vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 
 vim.keymap.set("n", "<C-u>", "<C-u>zz")
-vim.keymap.set(
-    "n",
-    "<leader>ee",
-    "oif err != nil {<CR>}<Esc>Oreturn err<Esc>"
-)
-
-vim.keymap.set("n", "<leader>vpp", "<cmd>e ~/.dotfiles/nvim/.config/nvim/lua/theprimeagen/packer.lua<CR>");
-vim.keymap.set("n", "<leader>mr", "<cmd>CellularAutomaton make_it_rain<CR>");
+--vim.keymap.set(
+--    "n",
+--    "<leader>ee",
+--    "oif err != nil {<CR>}<Esc>Oreturn err<Esc>"
+--)
 
 vim.keymap.set("n", "<leader><leader>", function()
     vim.cmd("so")
@@ -35,3 +33,10 @@ vim.keymap.set("n", "<leader>cmd", function()
 end)
 
 vim.keymap.set("n", "<leader>x", vim.cmd.bdelete)
+
+vim.keymap.set("n", "<leader>vs", vim.cmd.vsplit)
+vim.keymap.set("n", "<leader>hs", vim.cmd.split)
+vim.keymap.set("n", "<leader>wl", "<C-w>l")
+vim.keymap.set("n", "<leader>wh", "<C-w>h")
+vim.keymap.set("n", "<leader>wj", "<C-w>j")
+vim.keymap.set("n", "<leader>wk", "<C-w>k")

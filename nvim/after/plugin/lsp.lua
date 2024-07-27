@@ -39,6 +39,7 @@ masonlsp.setup({
         -- "rust_analyzer"
     },
 })
+
 masonlsp.setup_handlers({
     function(server_name)
         lspconfig[server_name].setup({
@@ -52,20 +53,52 @@ masonlsp.setup_handlers({
 --
 cmp.setup({
     mapping = {
-        --['<C-p>'] = cmp.mapping.select_prev_item({behavior = 'select'}),
-        --['<C-n>'] = cmp.mapping.select_next_item({behavior = 'select'}),
-        ["<Tab>"] = cmp.mapping.select_next_item({ behaviour = "select" }),
-        ["<C-f>"] = cmp_action.luasnip_jump_forward(),
-        ["<C-b>"] = cmp_action.luasnip_jump_backward(),
-        ["<CR>"] = cmp.mapping.confirm({ select = false }),
-        --["<C-c>"] = cmp.mapping.complete(),
+        --["<C-f>"] = cmp_action.luasnip_jump_forward(),
+        --["<C-b>"] = cmp_action.luasnip_jump_backward(),
+        ["<C-k>"] = cmp.mapping.scroll_docs(-4),
+        ["<C-j>"] = cmp.mapping.scroll_docs(4),
+        ["<CR>"] = cmp.mapping(function(fallback)
+            if cmp.visible() then
+                if luasnip.expandable() then
+                   luasnip.expand()
+                else
+                    cmp.confirm({
+                        select = true,
+                        behavior = cmp.ConfirmBehavior.Replace,
+                    })
+                end
+            else
+                fallback()
+            end
+        end),
+
         ["<C-c>"] = cmp.mapping(function()
             if cmp.visible() then
                 cmp.close()
             else
                 cmp.complete()
             end
-        end)
+        end),
+
+        ["<Tab>"] = cmp.mapping(function(fallback)
+          if cmp.visible() then
+            cmp.select_next_item()
+          elseif luasnip.locally_jumpable(1) then
+            luasnip.jump(1)
+          else
+            fallback()
+          end
+        end, { "i", "s" }),
+
+        ["<S-Tab>"] = cmp.mapping(function(fallback)
+          if cmp.visible() then
+            cmp.select_prev_item()
+          elseif luasnip.locally_jumpable(-1) then
+            luasnip.jump(-1)
+          else
+            fallback()
+          end
+        end, { "i", "s" }),
     },
 
     enabled = function()
@@ -85,10 +118,16 @@ cmp.setup({
         end
     },
 
+    sources = {
+        { name = "nvim_lsp" },
+        { name = "luasnip" },
+        { name = "nvim_lsp_signature_help" },
+    },
+
     -- Select the first item automatically
     preselect = "item",
     completion = {
-        autocomplete = false,
+        --autocomplete = false,
         completeopt = "menu,menuone,noinsert"
     },
 })

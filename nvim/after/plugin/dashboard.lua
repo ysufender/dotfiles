@@ -39,6 +39,12 @@ db.setup({
                 key = 'u'
             },
             {
+                desc = '󰊳 Sync',
+                group = '@property',
+                action = 'Lazy sync',
+                key = 's'
+            },
+            {
                 icon = ' ',
                 icon_hl = '@variable',
                 desc = 'Files',
