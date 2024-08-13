@@ -28,9 +28,12 @@ masonlsp.setup({
     ensure_installed = {
         "omnisharp",
         "clangd",
-        "cmake",
+        --"cmake",
+        --"neocmake",
         -- "glsl_analyzer",
         "lua_ls",
+        --"pkbuild_language_server",
+        --"bashls",
         -- "marksman",
         -- "sqls",
         -- "v_analyzer",
@@ -64,7 +67,7 @@ cmp.setup({
                 else
                     cmp.confirm({
                         select = true,
-                        behavior = cmp.ConfirmBehavior.Replace,
+                        --behavior = cmp.ConfirmBehavior.Replace,
                     })
                 end
             else

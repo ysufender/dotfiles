@@ -67,11 +67,13 @@ require("lazy").setup({
         end
     },
 
+    -- Exlporer
     {
         "nvim-tree/nvim-tree.lua",
         dependencies = { "nvim-tree/nvim-web-devicons" }
     },
 
+    -- The line at the bottom
     {
         'nvim-lualine/lualine.nvim',
         dependencies = { 'nvim-tree/nvim-web-devicons' }
