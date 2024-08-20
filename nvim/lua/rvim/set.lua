@@ -1,5 +1,3 @@
-vim.g.mapleader = " "
-
 vim.opt.nu = true
 vim.opt.relativenumber = true
 
@@ -26,6 +24,8 @@ vim.opt.isfname:append("@-@")
 
 vim.opt.updatetime = 50
 
+vim.g.mapleader          = " "
+
 if (vim.loop.os_uname().sysname == "Linux") then
     -- Yeah bashing time
     vim.o.shell              = "bash"
@@ -38,6 +38,7 @@ else
     vim.o.shellquote         = ""
     vim.o.shellxquote        = ""
 end
+
 
 vim.g.loaded_netrw       = 1
 vim.g.loaded_netrwPlugin = 1
