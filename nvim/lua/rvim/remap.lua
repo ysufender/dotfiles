@@ -36,7 +36,7 @@ end)
 
 -- Execute Command In Underlying Shell
 vim.keymap.set("n", "<leader>cmd", function()
-    local input = vim.fn.input(">>> ")
+    local input = vim.fn.input("Command to Execute >>> ")
     vim.cmd("!" .. input)
 end)
 
@@ -53,3 +53,9 @@ vim.keymap.set("n", "<leader>wl", "<C-w>l")
 vim.keymap.set("n", "<leader>wh", "<C-w>h")
 vim.keymap.set("n", "<leader>wj", "<C-w>j")
 vim.keymap.set("n", "<leader>wk", "<C-w>k")
+
+-- Find in File
+vim.keymap.set("n", "<leader>fw", function()
+    local input = vim.fn.input("String to Find >>> ")
+    vim.cmd("/"..input)
+end)
