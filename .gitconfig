@@ -135,9 +135,10 @@
 		path = ~/.gitconfig.local
 
 [user]
-	username = The2ndSlimShady
-	name = The2ndSlimShady
-	email = 64863810+The2ndSlimShady@users.noreply.github.com
+	username = ysufender
+	name = Yusuf Ender Osmanoğlu
+    #email = 64863810+The2ndSlimShady@users.noreply.github.com
+    email = yusufenderosmanoglu@gmail.com
 
 [credential]
 	helper = store
