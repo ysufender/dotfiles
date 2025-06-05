@@ -36,8 +36,13 @@ require("lazy").setup({
 
     -- LSP
     { 'neovim/nvim-lspconfig' },
-    { 'williamboman/mason.nvim' },
-    { 'williamboman/mason-lspconfig.nvim' },
+    {
+        'mason-org/mason.nvim',
+    },
+    {
+        'mason-org/mason-lspconfig.nvim',
+        dependencies = { 'neovim/nvim-lspconfig' },
+    },
     {
         'VonHeikemen/lsp-zero.nvim',
         branch = 'v3.x'

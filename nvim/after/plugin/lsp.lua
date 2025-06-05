@@ -1,11 +1,24 @@
 local lsp_zero = require('lsp-zero')
 local mason = require("mason")
-local masonlsp = require("mason-lspconfig")
+local masonreg = require("mason-registry")
 local lspconfig = require("lspconfig")
+local masonlsp = require("mason-lspconfig")
 local cmp = require("cmp")
 local cmplsp = require("cmp_nvim_lsp")
 local cmp_action = lsp_zero.cmp_action()
 local luasnip = require("luasnip")
+
+local MasonLsps = function()
+	local lsp = {}
+	for _, pkg_info in ipairs(masonreg.get_installed_packages()) do
+		for _, type in ipairs(pkg_info.spec.categories) do
+			if type == "LSP" then
+				table.insert(lsp, pkg_info.name)
+			end
+		end
+	end
+	return lsp
+end
 
 lsp_zero.on_attach(function(client, bufnr)
     local opts = {
@@ -30,7 +43,7 @@ masonlsp.setup({
         "clangd",
         --"cmake",
         --"neocmake",
-        -- "glsl_analyzer",
+        "glsl_analyzer",
         "lua_ls",
         --"pkbuild_language_server",
         --"bashls",
@@ -40,18 +53,28 @@ masonlsp.setup({
         -- "lemminx",
         -- "zls",
         -- "rust_analyzer"
+        "hls"
     },
 })
 
-masonlsp.setup_handlers({
-    function(server_name)
-        lspconfig[server_name].setup({
-            capabilities = cmplsp.default_capabilities(),
-        })
-    end,
-})
+for _, lsp in ipairs(MasonLsps()) do
+    vim.lsp.config[lsp] = {
+        capabilities = cmplsp.default_capabilities(),
+        on_attach = on_attach,
+        handlers = handlers,
+    }
+end
 
---
+-- deprecated
+--masonlsp.setup_handlers({
+--    function(server_name)
+--        lspconfig[server_name].setup({
+--            capabilities = cmplsp.default_capabilities(),
+--        })
+--    end,
+--})
+
+----
 -- Autocompletion
 --
 cmp.setup({
@@ -125,6 +148,7 @@ cmp.setup({
         { name = "nvim_lsp" },
         { name = "luasnip" },
         { name = "nvim_lsp_signature_help" },
+        { name = "lsp-zero" },
     },
 
     -- Select the first item automatically
