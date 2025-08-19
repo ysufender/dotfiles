@@ -5,8 +5,10 @@ local lspconfig = require("lspconfig")
 local masonlsp = require("mason-lspconfig")
 local cmp = require("cmp")
 local cmplsp = require("cmp_nvim_lsp")
-local cmp_action = lsp_zero.cmp_action()
 local luasnip = require("luasnip")
+local ufo = require("ufo")
+
+local capabilities = vim.lsp.protocol.make_client_capabilities()
 
 local MasonLsps = function()
 	local lsp = {}
@@ -41,25 +43,39 @@ masonlsp.setup({
     ensure_installed = {
         "omnisharp",
         "clangd",
-        --"cmake",
-        --"neocmake",
+        -- "cmake",
+        -- "neocmake",
         "glsl_analyzer",
         "lua_ls",
-        --"pkbuild_language_server",
-        --"bashls",
+        -- "pkbuild_language_server",
+        -- "bashls",
         -- "marksman",
         -- "sqls",
         -- "v_analyzer",
         -- "lemminx",
         -- "zls",
-        -- "rust_analyzer"
-        "hls"
+        "hls",
+        "arduino_language_server",
+        "rust_analyzer",
     },
 })
 
+-- Code Folding
+vim.opt.foldlevel = 99
+vim.opt.foldlevelstart = 99
+vim.opt.foldenable = true
+capabilities.textDocument.foldingRange = {
+    dynamicRegistration = false,
+    lineFoldingOnly = true
+}
+
+vim.keymap.set("n", "<leader>fl", "za")
+ufo.setup()
+
+capabilities = vim.tbl_deep_extend("force", capabilities, cmplsp.default_capabilities())
 for _, lsp in ipairs(MasonLsps()) do
     vim.lsp.config[lsp] = {
-        capabilities = cmplsp.default_capabilities(),
+        capabilities = capabilities,
         on_attach = on_attach,
         handlers = handlers,
     }

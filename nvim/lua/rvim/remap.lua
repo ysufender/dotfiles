@@ -59,3 +59,6 @@ vim.keymap.set("n", "<leader>fw", function()
     local input = vim.fn.input("String to Find >>> ")
     vim.cmd("/"..input)
 end)
+
+-- Open up Diagnostic Window
+vim.keymap.set("n", "I", vim.diagnostic.open_float)
