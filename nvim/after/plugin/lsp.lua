@@ -22,17 +22,18 @@ local MasonLsps = function()
 	return lsp
 end
 
-lsp_zero.on_attach(function(client, bufnr)
+lsp_zero.on_attach(function(_, bufnr)
     local opts = {
         buffer = bufnr,
         remap = false
     }
 
     vim.keymap.set('n', '<leader>fr', '<cmd>Telescope lsp_references<cr>', opts)
-    vim.keymap.set("n", "<leader>k", function() vim.lsp.buf.hover() end, opts)
-    vim.keymap.set("n", "<leader>fd", function() vim.lsp.buf.definition() end, opts)
-    vim.keymap.set("n", "<leader>rn", function() vim.lsp.buf.rename() end, opts)
-    vim.keymap.set("n", "<leader>fm", function() vim.lsp.buf.format() end, opts)
+    vim.keymap.set("n", "<leader>k", vim.lsp.buf.hover, opts)
+    vim.keymap.set("n", "<leader>fd", vim.lsp.buf.definition, opts)
+    vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
+    vim.keymap.set("n", "<leader>fm", vim.lsp.buf.format, opts)
+    vim.keymap.set("n", "I", vim.diagnostic.open_float)
 end)
 
 --
@@ -41,11 +42,11 @@ end)
 mason.setup()
 masonlsp.setup({
     ensure_installed = {
-        "omnisharp",
+        -- "omnisharp",
         "clangd",
         -- "cmake",
         -- "neocmake",
-        "glsl_analyzer",
+        -- "glsl_analyzer",
         "lua_ls",
         -- "pkbuild_language_server",
         -- "bashls",
@@ -53,12 +54,19 @@ masonlsp.setup({
         -- "sqls",
         -- "v_analyzer",
         -- "lemminx",
-        -- "zls",
-        "hls",
-        "arduino_language_server",
-        "rust_analyzer",
+        "zls",
+        -- "hls",
+        -- "arduino_language_server",
+        -- "rust_analyzer",
     },
 })
+
+--lspconfig["effektls"].setup({
+--    on_attach = function(client, bufnr)
+--        client.server_capabilities.textDocumentSync.save.includeText = true
+--    end
+--})
+vim.lsp.enable("effektls")
 
 -- Code Folding
 vim.opt.foldlevel = 99
@@ -72,6 +80,7 @@ capabilities.textDocument.foldingRange = {
 vim.keymap.set("n", "<leader>fl", "za")
 ufo.setup()
 
+-- Mason changed a bit
 capabilities = vim.tbl_deep_extend("force", capabilities, cmplsp.default_capabilities())
 for _, lsp in ipairs(MasonLsps()) do
     vim.lsp.config[lsp] = {

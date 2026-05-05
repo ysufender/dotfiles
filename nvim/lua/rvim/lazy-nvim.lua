@@ -19,6 +19,39 @@ require("lazy").setup({
         dependencies = { "nvim-lua/plenary.nvim" }
     },
 
+    -- Nightwolf
+    {
+        "ricardoraposo/nightwolf.nvim",
+        lazy = false,
+        priority = 1000,
+        opts = {},
+    },
+
+    -- Oasis
+    {
+        "uhs-robert/oasis.nvim",
+        lazy = false,
+        priority = 1000,
+    },
+
+    -- No Clown Fiesta
+    { "aktersnurra/no-clown-fiesta.nvim" },
+
+    -- Neomodern
+    { "casedami/neomodern.nvim" },
+
+    -- Melange Colorscheme
+    { "savq/melange-nvim" },
+
+    -- Gruvbox Colorscheme
+    {
+        'f4z3r/gruvbox-material.nvim',
+        name = 'gruvbox-material',
+        lazy = false,
+        priority = 1000,
+        opts = {},
+    },
+
     -- RosePine Colorscheme
     {
         "rose-pine/neovim",
@@ -36,9 +69,7 @@ require("lazy").setup({
 
     -- LSP
     { 'neovim/nvim-lspconfig' },
-    {
-        'mason-org/mason.nvim',
-    },
+    { 'mason-org/mason.nvim', },
     {
         'mason-org/mason-lspconfig.nvim',
         dependencies = { 'neovim/nvim-lspconfig' },
@@ -47,6 +78,17 @@ require("lazy").setup({
         'VonHeikemen/lsp-zero.nvim',
         branch = 'v3.x'
     },
+
+    -- Debugger
+    { "mfussenegger/nvim-dap" },
+    {
+        "rcarriga/nvim-dap-ui",
+        dependencies = {
+            "mfussenegger/nvim-dap",
+            "nvim-neotest/nvim-nio"
+        }
+    },
+
 
     -- Autocompletion
     { 'hrsh7th/cmp-nvim-lsp' },
@@ -74,8 +116,15 @@ require("lazy").setup({
 
     -- Exlporer
     {
-        "nvim-tree/nvim-tree.lua",
-        dependencies = { "nvim-tree/nvim-web-devicons" }
+      "nvim-tree/nvim-tree.lua",
+      version = "*",
+      lazy = false,
+      dependencies = {
+        "nvim-tree/nvim-web-devicons",
+      },
+      config = function()
+        require("nvim-tree").setup {}
+      end,
     },
 
     -- The line at the bottom

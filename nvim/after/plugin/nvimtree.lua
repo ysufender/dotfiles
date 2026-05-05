@@ -16,9 +16,10 @@ local function on_attach(bufnr)
     -- custom mappings
     vim.keymap.set('n', 'n', api.fs.create, opts('Up'))
     vim.keymap.set('n', 'r', api.fs.rename_basename, opts('Up'))
+    vim.keymap.set('n', '<leader>o', api.tree.change_root_to_node, opts('Up'))
 end
 
-nvimtree.setup({
+local config = {
     on_attach = on_attach,
     hijack_cursor = false,
     auto_reload_on_write = true,
@@ -72,7 +73,7 @@ nvimtree.setup({
         highlight_opened_files = "none",
         highlight_modified = "none",
         highlight_bookmarks = "none",
-        highlight_clipboard = "name",
+        highlight_clipboard = "none", -- name,
         indent_markers = {
             enable = false,
             inline_arrows = true,
@@ -148,10 +149,6 @@ nvimtree.setup({
             ignore_list = {},
         },
         exclude = false,
-    },
-    system_open = {
-        cmd = "",
-        args = {},
     },
     git = {
         enable = true,
@@ -278,4 +275,7 @@ nvimtree.setup({
             watcher = false,
         },
     },
-})
+}
+
+-- See lazy-nvim.lua
+nvimtree.setup(config)

@@ -106,13 +106,15 @@ clear
 fortune | cowsay -f gnu
 
 # Aliases
-alias python="python3"
 
 # Set up the $PATH
-PATH=$PATH:~/prog/cmake/bin:~/proj/c#/SlimScript/bin/Release/net6.0/publish:~/prog/gf
+export PATH=$PATH:~/prog/cmake/bin:~/prog/SlimScript/bin/Release/net6.0/publish:~/prog/gf:~/prog/DrMemory/bin:~/prog/arduino:~/prog/odin:~/prog/cmake/bin
+export PATH=$PATH:~/proj/CSR/build/bin/Release:~/proj/JASM/build/bin/Release:~/prog/zig
 
 # DO NOT INCLUDE THIS IN DOTFILES
 #alias abiyardım="clear && cat ~/yardım.txt | cowsay -f tux -W 100"
 #alias abisendennefretediyorum='echo "Ben De" | cowthink -f gnu'
 alias abiyardım="sudo shutdown -P now"
-. "$HOME/.cargo/env"
+
+# Redirect GDB to custom built one
+alias gdb=/usr/local/bin/gdb

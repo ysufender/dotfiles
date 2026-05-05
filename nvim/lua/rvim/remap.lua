@@ -1,7 +1,7 @@
 vim.g.mapleader = " "
 
 -- Nvim Tree exists so no need for this
---vim.keymap.set("n", "<leader>e", vim.cmd.Ex)
+-- vim.keymap.set("n", "<leader>e", vim.cmd.Ex)
 
 -- Move block of code
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
@@ -31,7 +31,7 @@ vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><
 
 -- Source Current File 
 vim.keymap.set("n", "<leader><leader>", function()
-    vim.cmd("so")
+    vim.cmd("source")
 end)
 
 -- Execute Command In Underlying Shell
@@ -59,6 +59,3 @@ vim.keymap.set("n", "<leader>fw", function()
     local input = vim.fn.input("String to Find >>> ")
     vim.cmd("/"..input)
 end)
-
--- Open up Diagnostic Window
-vim.keymap.set("n", "I", vim.diagnostic.open_float)
