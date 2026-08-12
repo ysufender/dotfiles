@@ -19,6 +19,18 @@ require("lazy").setup({
         dependencies = { "nvim-lua/plenary.nvim" }
     },
 
+    -- Nightfox
+    { "EdenEast/nightfox.nvim" },
+
+    -- Vague
+    { "vague-theme/vague.nvim" },
+
+    -- Darkearth
+    {
+        "ptdewey/darkearth-nvim",
+        priority = 1000,
+    },
+
     -- Nightwolf
     {
         "ricardoraposo/nightwolf.nvim",
@@ -80,15 +92,14 @@ require("lazy").setup({
     },
 
     -- Debugger
-    { "mfussenegger/nvim-dap" },
     {
-        "rcarriga/nvim-dap-ui",
+        "mfussenegger/nvim-dap",
         dependencies = {
-            "mfussenegger/nvim-dap",
-            "nvim-neotest/nvim-nio"
-        }
+            "rcarriga/nvim-dap-ui",
+            "nvim-neotest/nvim-nio",
+            "theHamsta/nvim-dap-virtual-text",
+        },
     },
-
 
     -- Autocompletion
     { 'hrsh7th/cmp-nvim-lsp' },

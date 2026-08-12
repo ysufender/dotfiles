@@ -1,6 +1,6 @@
 vim.filetype.add {
     extension = {
-        jasl = "jasl",
+        cole = "cole",
         effekt = "effekt"
     }
 }

@@ -1,7 +1,7 @@
 local function Gruvbox()
     require("gruvbox-material").setup({
         italics = true,
-        contrast = "medium",
+        contrast = "hard",
         comments = {
             italics = true,
         },
@@ -9,11 +9,11 @@ local function Gruvbox()
             transparent = false,
         },
         float = {
-            force_background = false,
+            force_background = true,
             background_color = nil,
         },
         signs = {
-            force_background = false,
+            force_background = true,
             background_color = nil,
         },
         customize = nil,
@@ -24,7 +24,7 @@ end
 local function Neomodern()
     require("neomodern").setup({
         bg = "default",
-        theme = "hojicha", -- moon, iceclimber, gyokuro, roseprime, hojicha
+        theme = "gyokuro", -- moon, iceclimber, gyokuro, roseprime, hojicha
     })
     require("neomodern").load()
 end
@@ -52,7 +52,7 @@ local function Oasis()
     -- dune, cactus, mirage, lagoon,
     -- luna, twilight, rose
     require("oasis").setup({
-        style = "desert",
+        style = "canyon",
         dark_style = nil,
         light_style = nil,
         light_intensity = 3,
@@ -97,13 +97,17 @@ end
 
 local function Nightwolf()
     require("nightwolf").setup({
-        theme = "dark-gray", -- 'black', 'dark-blue', 'gray', 'dark-gray', 'light'
+        theme = "dark-blue", -- 'black', 'dark-blue', 'gray', 'dark-gray', 'light'
         italic = true,
         transparency = false,
         palette_overrides = {},
         highlight_overrides = {},
     })
     vim.cmd.colorscheme("nightwolf")
+end
+
+local function Nightfox()
+    vim.cmd.colorscheme("nordfox") -- nightfox, dayfox, dawnfox, duskfox, nordfox, terafox, carbonfox
 end
 
 local function SetColors()
@@ -114,10 +118,10 @@ local function SetColors()
 	-- vim.cmd.colorscheme("rose-pine-dawn")
 
     -- Gruvbox
-    Gruvbox()
+    -- Gruvbox()
 
     -- Melange
-    -- vim.cmd.colorscheme("melange")
+    vim.cmd.colorscheme("melange")
 
     -- Neomodern
     -- Neomodern()
@@ -130,6 +134,15 @@ local function SetColors()
 
     -- Nightwolf
     -- Nightwolf()
+
+    -- Darkearth
+    -- vim.cmd.colorscheme("darkearth")
+
+    -- Vague
+    -- vim.cmd.colorscheme("vague")
+
+    -- Nightfox
+    -- Nightfox()
 
 	-- Transparent Background
 	-- vim.api.nvim_set_hl(0, "Normal", { bg = "none" })

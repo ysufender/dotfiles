@@ -108,7 +108,7 @@ fortune | cowsay -f gnu
 # Aliases
 
 # Set up the $PATH
-export PATH=$PATH:~/prog/cmake/bin:~/prog/SlimScript/bin/Release/net6.0/publish:~/prog/gf:~/prog/DrMemory/bin:~/prog/arduino:~/prog/odin:~/prog/cmake/bin
+export PATH=$PATH:~/prog/cmake/bin:~/prog/SlimScript/bin/Release/net6.0/publish:~/prog/gf:~/prog/DrMemory/bin:~/prog/arduino:~/prog/odin:~/prog/cmake/bin:~/prog/git-delta
 export PATH=$PATH:~/proj/CSR/build/bin/Release:~/proj/JASM/build/bin/Release:~/prog/zig
 
 # DO NOT INCLUDE THIS IN DOTFILES

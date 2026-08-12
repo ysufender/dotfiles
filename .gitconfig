@@ -38,7 +38,17 @@
 	# Detect whitespace errors when applying a patch
 	whitespace = fix
 
+[interactive]
+    diffFilter = delta --color-only
+
+[delta]
+    navigate = true  # use n and N to move between diff sections
+    dark = true      # or light = true, or omit for auto-detection
+
 [core]
+    # Use git-delta
+    # pager = delta
+
 	# Use custom `.gitignore` and `.gitattributes`
 	excludesfile = ~/.gitignore
 	attributesfile = ~/.gitattributes
@@ -99,6 +109,7 @@
 [merge]
 	# Include summaries of merged commits in newly created merge commit messages
 	log = true
+    conflictStyle = zdiff3
 
 [pager]
 	branch=false
