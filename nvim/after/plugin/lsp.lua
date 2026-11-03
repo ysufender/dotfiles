@@ -58,7 +58,6 @@ masonlsp.setup({
         -- "hls",
         -- "arduino_language_server",
         -- "rust_analyzer",
-        "ada_language_server",
     },
 })
 

@@ -107,7 +107,7 @@ local function Nightwolf()
 end
 
 local function Nightfox()
-    vim.cmd.colorscheme("nordfox") -- nightfox, dayfox, dawnfox, duskfox, nordfox, terafox, carbonfox
+    vim.cmd.colorscheme("carbonfox") -- nightfox, dayfox, dawnfox, duskfox, nordfox, terafox, carbonfox
 end
 
 local function SetColors()
@@ -147,8 +147,7 @@ local function SetColors()
 	-- Transparent Background
 	-- vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
 	-- vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
-
-    vim.cmd(":hi normal guibg=NONE")
 end
 
 SetColors()
+vim.cmd("hi normal guibg=NONE")
