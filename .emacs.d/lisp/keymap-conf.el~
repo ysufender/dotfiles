@@ -1,0 +1,131 @@
+;; lisp/keymap-conf.el -*- lexical-binding: t; -*-
+
+;;; keymap-conf.el -*- lexical-binding: t; -*-
+
+(require 'evil)
+(require 'windmove)
+(require 'eglot)
+
+;;
+;; Leader
+;;
+
+(define-prefix-command 'keybind-leader)
+
+(define-key evil-normal-state-map (kbd "SPC") 'keybind-leader)
+(define-key evil-visual-state-map (kbd "SPC") 'keybind-leader)
+
+
+;;
+;; Custom Commands
+;;
+
+;; Substitute current symbol throughout the buffer.
+(defun keybind-substitute-symbol ()
+  "Replace every occurrence of the symbol at point."
+  (interactive)
+
+  (let ((old (thing-at-point 'symbol t)))
+    (unless old
+      (user-error "No symbol at point"))
+
+    (let* ((new (read-string
+                 (format "Replace '%s' with: " old)
+                 old))
+           (regexp (concat "\\_<" (regexp-quote old) "\\_>"))
+           (case-fold-search t)
+           (count 0))
+
+      (save-excursion
+        (goto-char (point-min))
+
+        (while (re-search-forward regexp nil t)
+          (replace-match new t t)
+          (setq count (1+ count))))
+
+      (message "Replaced %d occurrence(s)" count))))
+
+
+;; Execute a command using the configured shell.
+(defun keybind-run-shell-command ()
+  "Prompt for and execute a shell command."
+  (interactive)
+
+  (let ((command (read-shell-command "Command to Execute >>> ")))
+    (async-shell-command command)))
+
+
+;; Delete without overwriting registers.
+(evil-define-operator keybind-delete-black-hole (beg end type)
+  "Delete text without saving it to a register."
+  (interactive "<R>")
+  (evil-delete beg end type ?_))
+
+
+;; Visual paste without overwriting the unnamed register.
+(defun keybind-paste-preserving-register ()
+  "Paste while preserving the previous unnamed register."
+  (interactive)
+
+  (if (evil-visual-state-p)
+
+      (let ((saved-register (evil-get-register ?\" t)))
+        (evil-visual-paste 1 ?\")
+
+        (when saved-register
+          (evil-set-register ?\" saved-register)))
+
+    (call-interactively #'evil-paste-before)))
+
+
+;;
+;; Disable Q
+;;
+
+(define-key evil-normal-state-map (kbd "Q") #'ignore)
+
+
+;;
+;; Leader Mappings
+;;
+
+;; Open Dired
+(define-key keybind-leader (kbd "e") #'dired)
+
+;; Search and replace
+(define-key keybind-leader (kbd "s") #'keybind-substitute-symbol)
+(define-key keybind-leader (kbd "fw") #'isearch-forward)
+
+;; Source current file
+(define-key keybind-leader (kbd "SPC") #'eval-buffer)
+
+;; Shell
+(define-key keybind-leader (kbd "cmd") #'keybind-run-shell-command)
+
+;; Delete buffer
+(define-key keybind-leader (kbd "bd") #'kill-current-buffer)
+
+;; Delete without overwriting registers
+(define-key keybind-leader (kbd "d") #'keybind-delete-black-hole)
+
+;; Paste without overwriting registers
+(define-key keybind-leader (kbd "p") #'keybind-paste-preserving-register)
+
+;; Jump history
+(define-key keybind-leader (kbd "jp") #'evil-jump-backward)
+(define-key keybind-leader (kbd "jn") #'evil-jump-forward)
+
+;; Window splitting
+(define-key keybind-leader (kbd "vs") #'split-window-right)
+(define-key keybind-leader (kbd "hs") #'split-window-below)
+
+;; Window navigation
+(define-key keybind-leader (kbd "wl") #'windmove-right)
+(define-key keybind-leader (kbd "wh") #'windmove-left)
+(define-key keybind-leader (kbd "wj") #'windmove-down)
+(define-key keybind-leader (kbd "wk") #'windmove-up)
+
+;; LSP restart
+(define-key keybind-leader (kbd "rst") #'eglot-reconnect)
+
+(provide 'keymap-conf)

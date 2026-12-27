@@ -1,0 +1,28 @@
+;;; options-conf.el -*- lexical-binding: t; -*-
+
+(setq-default display-line-numbers-type 'relative)
+(global-display-line-numbers-mode 1)
+
+(setq-default
+ tab-width 4
+ standard-indent 4
+ indent-tabs-mode nil)
+
+(electric-indent-mode 1)
+
+(setq-default
+ truncate-lines t
+ scroll-margin )
+
+(setq make-backup-files nil
+      create-lockfiles nil)
+
+(setq isearch-lazy-highlight nil)
+
+(when (eq system-type 'windows-nt)
+  (setq shell-file-name "powershell.exe"
+        explicit-shell-file-name "powershell.exe"
+        shell-command-switch
+        "-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command"))
+
+(provide 'options-conf)
