@@ -1,7 +1,6 @@
 local lsp_zero = require('lsp-zero')
 local mason = require("mason")
 local masonreg = require("mason-registry")
-local lspconfig = require("lspconfig")
 local masonlsp = require("mason-lspconfig")
 local cmp = require("cmp")
 local cmplsp = require("cmp_nvim_lsp")
@@ -66,7 +65,7 @@ masonlsp.setup({
 --        client.server_capabilities.textDocumentSync.save.includeText = true
 --    end
 --})
-vim.lsp.enable("effektls")
+-- vim.lsp.enable("effektls")
 
 -- Code Folding
 vim.opt.foldlevel = 99
@@ -85,8 +84,8 @@ capabilities = vim.tbl_deep_extend("force", capabilities, cmplsp.default_capabil
 for _, lsp in ipairs(MasonLsps()) do
     vim.lsp.config[lsp] = {
         capabilities = capabilities,
-        on_attach = on_attach,
-        handlers = handlers,
+        on_attach = nil,
+        handlers = nil,
     }
 end
 

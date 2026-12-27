@@ -4,57 +4,57 @@ endif
 
 syntax clear
 
-syn match jaslNumber "\v[0-9]*"
-hi link jaslNumber Number
+syn match coleNumber "\v[0-9]*"
+hi link coleNumber Number
 
-syntax match jaslIdentifier "\v<[a-z_][A-Za-z0-9_]*"
-hi link jaslIdentifier Identifier 
+syntax match coleIdentifier "\v<[a-z_][A-Za-z0-9_]*"
+hi link coleIdentifier Identifier 
 
-syntax keyword jaslPreproc import
-hi link jaslPreproc PreProc
+syntax keyword colePreproc import
+hi link colePreproc PreProc
 
-syntax match jaslScoping "\v<[A-Za-z_]* *\ze::"
-hi link jaslScoping Statement
+syntax match coleScoping "\v<[A-Za-z_]* *\ze::"
+hi link coleScoping Statement
 
-syntax match jaslFunction "\v<[a-z_][A-Za-z0-9_]* *\ze[(]"
-hi link jaslFunction Function
+syntax match coleFunction "\v<[a-z_][A-Za-z0-9_]* *\ze[(]"
+hi link coleFunction Function
 
-syntax match jaslOperator "\v(\+|-|\*|/|!|\=|\>|\<|:|\(|\)|\{|\}|\.|\,|\||\;|\&|\[|\])"
-hi link jaslOperator Operator
+syntax match coleOperator "\v(\+|-|\*|/|!|\=|\>|\<|:|\(|\)|\{|\}|\.|\,|\||\;|\&|\[|\])"
+hi link coleOperator Operator
 
-syntax keyword jaslLiteral true false undefined
-syntax match jaslLiteral "\v\@[A-Za-z_][A-Za-z0-9_]*"
-hi link jaslLiteral Boolean
+syntax keyword coleLiteral true false undefined
+syntax match coleLiteral "\v\@[A-Za-z_][A-Za-z0-9_]*"
+hi link coleLiteral Boolean
 
-syntax keyword jaslType u32 i32 u8 i8 float void bool type noreturn any
-syntax match jaslType "\v<[A-Z][A-Za-z0-9_]*"
-hi link jaslType Type
+syntax keyword coleType u32 i32 u8 i8 float void bool type noreturn any
+syntax match coleType "\v<[A-Z][A-Za-z0-9_]*"
+hi link coleType Type
 
-syntax region jaslKeyword start="#(" end=")" keepend
-syntax keyword jaslKeyword pub mut fn struct let enum union
-syntax keyword jaslKeyword while if else code return switch
-syntax keyword jaslKeyword defer break continue
-syntax keyword jaslKeyword and or for
-syntax keyword jaslKeyword extern unreachable
-hi link jaslKeyword Keyword
+syntax region coleKeyword start="#(" end=")" keepend
+syntax keyword coleKeyword pub mut fn struct let enum union
+syntax keyword coleKeyword while if else code return switch
+syntax keyword coleKeyword defer break continue
+syntax keyword coleKeyword and or for
+syntax keyword coleKeyword extern unreachable
+hi link coleKeyword Keyword
 
-syn keyword jaslTODO TODO contained
-hi link jaslTODO Todo
+syn keyword coleTODO TODO contained
+hi link coleTODO Todo
 
-syntax region jaslString start="\"" end="\""
-syntax match jaslString /'[^']'/
-hi link jaslString String
+syntax region coleString start="\"" end="\""
+syntax match coleString /'[^']'/
+hi link coleString String
 
-syntax region jaslComment start="//" end="\n" contains=jaslTODO keepend
+syntax region coleComment start="//" end="\n" contains=coleTODO keepend
 " doesn't support nesting sadly
-syntax region jaslComment start="/\*" end="\*/" contains=jaslTODO keepend
-hi link jaslComment Comment
+syntax region coleComment start="/\*" end="\*/" contains=coleTODO keepend
+hi link coleComment Comment
 
-syntax keyword jaslBuiltin typeInfo hasField compileError bitSet
-syntax keyword jaslBuiltin bitSizeOf unreachable enumStr typeOf
-syntax keyword jaslBuiltin field fieldIndex hasDef definitionIndex
-syntax keyword jaslBuiltin this sizeOf as cast compileLog unsafeCast
-hi link jaslBuiltin Statement
+syntax keyword coleBuiltin typeInfo hasField compileError bitSet
+syntax keyword coleBuiltin bitSizeOf unreachable enumStr typeOf
+syntax keyword coleBuiltin field fieldIndex hasDef definitionIndex
+syntax keyword coleBuiltin this sizeOf as cast compileLog unsafeCast
+hi link coleBuiltin Statement
 
 setlocal foldignore=
 
